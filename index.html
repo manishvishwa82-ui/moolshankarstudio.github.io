@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mool Shankar Studio | Unity 3D Games, Python & Trading Automation</title>
+  <meta name="description" content="Official portfolio of Mool Shankar Studio — Independent Unity 3D & C# Game Development, Blender 3D Asset Automation, and Custom Python Trading & Data Dashboards by Manish Kumar Vishwakarma." />
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #182236;
+      --accent-primary: #00e5ff;
+      --accent-secondary: #10b981;
+      --accent-gold: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #041019;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .nav-cta {
+      background: var(--accent-primary);
+      color: #041019;
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--accent-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 740px;
+      margin: 0 auto 2.25rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #00b8d4);
+      color: #041019;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+    }
+
+    /* Metrics Strip */
+    .stats {
+      max-width: 1180px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 1.9rem;
+      color: var(--accent-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Section Layout */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    /* Project Cards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .pill-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pill-dev {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pill-tool {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent-primary);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-tags span {
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Services Section */
+    .service-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Contact / Hire Box */
+    .cta-box {
+      background: linear-gradient(135deg, #111827, #0f1f38);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-badge">MS</div>
+        <span>Mool Shankar Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Games &amp; Systems</a>
+        <a href="#services">Freelance Services</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#contact">Hire / Contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Start a Project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-tag">Independent Game Development &amp; Python Automation Studio</div>
+      <h1>Building High-Performance <span>Unity 3D Games</span> &amp; <span>Smart Python Tools</span></h1>
+      <p>
+        Founded by <strong>Manish Kumar Vishwakarma</strong>, Mool Shankar Studio engineers lightweight mobile games optimized for low-end Android hardware, modular 3D Blender assets, and automated financial &amp; business data dashboards.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">Explore Live Projects</a>
+        <a href="#services" class="btn-secondary">View Freelance Packages</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h3>3+</h3>
+        <p>Live Android Titles on Google Play</p>
+      </div>
+      <div class="stat-card">
+        <h3>&lt;350 MB</h3>
+        <p>Low-End Android RAM Optimization</p>
+      </div>
+      <div class="stat-card">
+        <h3>Zero-Defect</h3>
+        <p>Modular, Regression-Free Engineering</p>
+      </div>
+      <div class="stat-card">
+        <h3>24–72 Hr</h3>
+        <p>Fast Client Prototype &amp; Script Delivery</p>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2>Featured Games &amp; Software Systems</h2>
+        <p>Production mobile games published on Google Play alongside custom Unity architectures and Python market-analysis software.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All Work</button>
+        <button class="filter-btn" onclick="filterProjects('game', this)">Unity Games</button>
+        <button class="filter-btn" onclick="filterProjects('python', this)">Python &amp; Trading Tools</button>
+      </div>
+
+      <div class="grid-cards" id="project-grid">
+        <!-- Project 1 -->
+        <article class="card project-item" data-category="game">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-dev">3D Multiplayer Shooter</span>
+              <span>Unity 6 / C#</span>
+            </div>
+            <h3>Fauji Commando: The War</h3>
+            <p>
+              Tactical third-person/first-person mobile shooter featuring custom Blender &amp; Mixamo rigged commandos, NavMesh AI enemy bots, 4v4 Squad Clash, Wi-Fi Hotspot/LAN &amp; online sync, and custom mobile touch HUD.
+            </p>
+            <div class="tech-tags">
+              <span>Unity 3D</span>
+              <span>C#</span>
+              <span>Blender Rigging</span>
+              <span>LAN / Multiplayer</span>
+              <span>NavMesh AI</span>
+            </div>
+          </div>
+          <a href="#contact" class="card-link">Request Gameplay Build &rarr;</a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-item" data-category="game">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-live">Live on Google Play</span>
+              <span>Android Puzzle</span>
+            </div>
+            <h3>Zoo Jam Garden : Match 3</h3>
+            <p>
+              Commercial match-3 puzzle title built with deadlock-free touch input architecture, smooth tile animations, progressive difficulty tuning, and Google AdMob monetization.
+            </p>
+            <div class="tech-tags">
+              <span>Unity C#</span>
+              <span>Google AdMob</span>
+              <span>Touch Optimization</span>
+              <span>Play Console</span>
+            </div>
+          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.zoojamgarden" target="_blank" rel="noopener noreferrer" class="card-link">View on Google Play Store &rarr;</a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card project-item" data-category="game">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-live">Live on Google Play</span>
+              <span>Bilingual UI</span>
+            </div>
+            <h3>Rotate Gem: Match 3 Puzzle</h3>
+            <p>
+              Innovative 10-color rotational token puzzle game featuring bilingual Hindi/English instructions, custom Photopea UI assets, and responsive mobile controls.
+            </p>
+            <div class="tech-tags">
+              <span>Unity 2D/3D</span>
+              <span>Bilingual Hindi/EN</span>
+              <span>AdMob SDK</span>
+              <span>Photopea UI</span>
+            </div>
+          </div>
+          <a href="#contact" class="card-link">Play Store Portfolio &rarr;</a>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="card project-item" data-category="game">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-live">Live on Google Play</span>
+              <span>Unity 6</span>
+            </div>
+            <h3>Boom Blast Block Puzzle</h3>
+            <p>
+              High-retention block puzzle game with dynamic combo multipliers, particle effects, camera shake feedback, Google Play In-App Review integration, and open-source gameplay systems.
+            </p>
+            <div class="tech-tags">
+              <span>Unity 6</span>
+              <span>In-App Review</span>
+              <span>Particle Systems</span>
+              <span>GitHub Open Source</span>
+            </div>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card-link">Explore Unity Systems Repo &rarr;</a>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="card project-item" data-category="python">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-tool">FinTech / Trading</span>
+              <span>Python Desktop</span>
+            </div>
+            <h3>Live Market &amp; Option Chain Scanner</h3>
+            <p>
+              Real-time equity and index options analysis engine integrated with broker APIs—detecting Fair Value Gaps (FVG), Stochastic RSI crossovers, 9/20 EMA trends, and live Open Interest shifts with audio alerts.
+            </p>
+            <div class="tech-tags">
+              <span>Python</span>
+              <span>Pandas / NumPy</span>
+              <span>Option Chain OI</span>
+              <span>FVG &amp; Stoch RSI</span>
+            </div>
+          </div>
+          <a href="#services" class="card-link">Order Custom Scanner &rarr;</a>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="card project-item" data-category="python">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-tool">Business Automation</span>
+              <span>Python / Web</span>
+            </div>
+            <h3>Automated Sales &amp; CSV Analytics Suite</h3>
+            <p>
+              One-click data cleaning, web scraping, and interactive KPI dashboard tool converting raw CSV/Excel spreadsheets into profit/loss breakdowns and low-stock inventory alerts.
+            </p>
+            <div class="tech-tags">
+              <span>Python</span>
+              <span>Streamlit / Plotly</span>
+              <span>Web Scraping</span>
+              <span>Excel / CSV</span>
+            </div>
+          </div>
+          <a href="#services" class="card-link">Automate Your Workflow &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-header">
+        <h2>High-Value Freelance Services</h2>
+        <p>Fast, cost-effective engineering deliverables for indie game studios, retail traders, and small businesses.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card">
+          <div>
+            <div class="service-price">Starting at $25 (₹2,100)</div>
+            <h3>Python Trading Bots &amp; Market Scanners</h3>
+            <p>Custom TradingView Pine Script indicators, live Option Chain &amp; RSI/FVG scanners, Telegram alert bots, and automated tradebook P&amp;L analytics dashboards.</p>
+          </div>
+          <a href="#contact" class="card-link">Book Trading Script &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="service-price">Starting at $20 (₹1,700)</div>
+            <h3>Unity Bug Fixing, AdMob &amp; FPS Optimization</h3>
+            <p>Fix Android build/SDK errors, integrate Google AdMob &amp; In-App Reviews, implement mobile touch controls, and optimize RAM/FPS for budget Android phones.</p>
+          </div>
+          <a href="#contact" class="card-link">Fix Unity Project &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="service-price">Starting at $35 (₹2,900)</div>
+            <h3>Business Data Scraping &amp; Excel Dashboards</h3>
+            <p>Automated Python web scraping to clean CSV/Excel files, plus interactive sales, profit, and inventory alert dashboards tailored to your business data.</p>
+          </div>
+          <a href="#contact" class="card-link">Request Data Tool &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="section-header">
+        <h2>Core Technology Stack</h2>
+        <p>Production tools used daily at Mool Shankar Studio.</p>
+      </div>
+      <div class="tech-tags">
+        <span>Unity 6 / Unity 3D</span>
+        <span>C# Gameplay Architecture</span>
+        <span>Python 3 (Pandas, NumPy, Streamlit)</span>
+        <span>Blender 3D &amp; Python Scripting</span>
+        <span>Mixamo Character Rigging</span>
+        <span>Google AdMob &amp; Play Console</span>
+        <span>Photopea UI/UX Design</span>
+        <span>Git &amp; GitHub</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <h2>Ready to Build or Automate Your Next Project?</h2>
+        <p>
+          Available for freelance Unity/Python contracts, remote Unity game development internships, and custom business/trading automation tools.
+        </p>
+        <div class="contact-links">
+          <a href="https://www.fiverr.com" target="_blank" rel="noopener noreferrer" class="btn-primary">Hire on Fiverr</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Connect on LinkedIn</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Repositories</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mool Shankar Studio &bull; Engineered by Manish Kumar Vishwakarma</p>
+  </footer>
+
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.project-item').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
