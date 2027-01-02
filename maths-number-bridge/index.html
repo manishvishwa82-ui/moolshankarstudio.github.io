@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gurukul Path — Maths Number Bridge</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --card: #ffffff;
+      --ink: #22302a;
+      --accent: #2e7d5b;
+      --soft: #e6f2ec;
+      --warm: #e89b3c;
+      --gold: #f2b705;
+      --water: #90d5f5;
+      --wood: #b07d4f;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--soft);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .star-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .star-slot {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s ease;
+    }
+    .star-slot.filled { transform: scale(1.16); }
+
+    .set-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .set-btn {
+      border: 2px solid #d5e6dd;
+      background: #f8fbf9;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .set-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .set-btn.done:not(.active) {
+      background: #e6f2ec;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .scene-box {
+      margin: 14px 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #eef9ff 0%, #fdf9f2 65%);
+      border: 2px solid #efe3cc;
+      text-align: center;
+    }
+    .bridge-stage {
+      position: relative;
+      height: 122px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #dff4ff 0%, #dff4ff 62%, #7ec8e3 62%, #5fb3d4 100%);
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 2px solid #cde7f5;
+    }
+    .bank-left, .bank-right {
+      position: absolute;
+      bottom: 0;
+      width: 68px;
+      height: 54px;
+      background: #5ca973;
+      border-top: 6px solid #74c28b;
+    }
+    .bank-left { left: 0; border-top-right-radius: 14px; }
+    .bank-right { right: 0; border-top-left-radius: 14px; }
+
+    .mascot {
+      position: absolute;
+      bottom: 48px;
+      left: 12px;
+      width: 44px;
+      height: 44px;
+      transition: left 0.85s cubic-bezier(0.34, 1.3, 0.64, 1), transform 0.25s ease;
+      z-index: 3;
+    }
+    .mascot.crossed {
+      left: calc(100% - 56px);
+      transform: translateY(-4px);
+    }
+
+    .bridge-planks {
+      position: absolute;
+      bottom: 34px;
+      left: 68px;
+      right: 68px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+    }
+    .plank {
+      flex: 1;
+      max-width: 66px;
+      height: 42px;
+      border-radius: 10px;
+      background: #d8a46f;
+      border: 3px solid #9c6639;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 #8a562d;
+      transition: all 0.25s ease;
+    }
+    .plank.gap {
+      background: rgba(255, 255, 255, 0.72);
+      border: 3px dashed #d69d46;
+      color: #b87a1e;
+      box-shadow: none;
+    }
+    .plank.filled {
+      background: var(--accent);
+      border-color: #1f5c42;
+      color: #fff;
+      box-shadow: 0 4px 0 #1a4d37;
+      transform: scale(1.08);
+    }
+
+    .prompt-text { font-size: 21px; font-weight: 800; margin: 0 0 6px; }
+    .sub-text { font-size: 14px; opacity: 0.8; margin: 0 0 12px; }
+    button.btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .stones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .stone {
+      height: 82px;
+      border-radius: 20px;
+      border: 4px solid #cbe4d8;
+      background: radial-gradient(circle at 30% 25%, #ffffff, #d9efe4);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
+      user-select: none;
+      animation: floatY 2.8s ease-in-out infinite;
+    }
+    .stone:nth-child(2) { animation-delay: 0.35s; }
+    .stone:nth-child(3) { animation-delay: 0.7s; }
+    .stone:nth-child(4) { animation-delay: 1.05s; }
+    .stone.glow {
+      box-shadow: 0 0 0 8px rgba(232, 155, 60, 0.45);
+      border-color: var(--warm);
+    }
+    .stone.correct {
+      animation: none;
+      background: var(--accent);
+      border-color: #1f5c42;
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .stone.wobble {
+      animation: wobble 0.35s ease;
+      border-color: var(--warm);
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .summary-board {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .summary-card {
+      background: #fdf9f2;
+      border: 2px solid #e5dcc9;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      animation: popIn 0.35s ease backwards;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      animation: burst 0.75s ease-out forwards;
+      z-index: 10;
+    }
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(220deg); opacity: 0; }
+    }
+
+    .footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .footer-actions { display: flex; gap: 8px; }
+    .status { min-height: 22px; font-weight: 700; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <div class="top">
+      <div class="badge" id="roundBadge">Mool Shankar Studio • Count</div>
+      <div class="star-bar" id="starBar" aria-label="Progress stars"></div>
+    </div>
+
+    <div class="set-nav" id="setNav"></div>
+
+    <div class="scene-box">
+      <div class="bridge-stage" id="bridgeStage">
+        <div class="bank-left"></div>
+        <div class="bank-right"></div>
+        <div class="mascot" id="mascot" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <ellipse cx="30" cy="40" rx="18" ry="14" fill="#2e7d5b"/>
+            <circle cx="44" cy="24" r="11" fill="#3c946e"/>
+            <circle cx="48" cy="21" r="2.5" fill="#fff"/>
+            <circle cx="49" cy="21" r="1.2" fill="#22302a"/>
+            <rect x="18" y="48" width="7" height="10" rx="3" fill="#236347"/>
+            <rect x="33" y="48" width="7" height="10" rx="3" fill="#236347"/>
+            <polygon points="14,34 6,28 16,26" fill="#f2b705"/>
+          </svg>
+        </div>
+        <div class="bridge-planks" id="bridgePlanks"></div>
+      </div>
+
+      <p class="prompt-text" id="promptText">Complete the number bridge</p>
+      <p class="sub-text" id="hintText">Tap the missing number stone</p>
+      <button class="btn" id="speakBtn" type="button">Listen Again</button>
+    </div>
+
+    <div class="stones" id="stonesGrid"></div>
+
+    <div class="footer">
+      <div class="status" id="statusText"></div>
+      <div class="footer-actions">
+        <button class="btn" id="nextSetBtn" type="button" style="display:none;">Next Set</button>
+        <button class="btn" id="restartBtn" type="button" style="background:#556b62;">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      StarFilled: `<svg viewBox="0 0 100 100"><polygon points="50,10 62,36 90,39 69,58 75,86 50,71 25,86 31,58 10,39 38,36" fill="#f2b705"/></svg>`,
+      StarEmpty: `<svg viewBox="0 0 100 100"><polygon points="50,10 62,36 90,39 69,58 75,86 50,71 25,86 31,58 10,39 38,36" fill="#cfe0d7"/></svg>`
+    };
+
+    const SETS = [
+      {
+        id: "COUNT",
+        label: "Count",
+        items: [
+          { planks: ["1", "2", "?", "4"], answer: "3", options: ["3", "5", "6", "1"], prompt: "What number comes between 2 and 4?", praise: "One, two, three, four!", summary: "1, 2, 3, 4" },
+          { planks: ["4", "5", "?", "7"], answer: "6", options: ["6", "3", "8", "9"], prompt: "What number comes between 5 and 7?", praise: "Four, five, six, seven!", summary: "4, 5, 6, 7" },
+          { planks: ["6", "?", "8", "9"], answer: "7", options: ["7", "5", "4", "10"], prompt: "What number comes between 6 and 8?", praise: "Six, seven, eight, nine!", summary: "6, 7, 8, 9" },
+          { planks: ["7", "8", "9", "?"], answer: "10", options: ["10", "6", "11", "8"], prompt: "What number comes after 9?", praise: "Seven, eight, nine, ten!", summary: "7, 8, 9, 10" }
+        ]
+      },
+      {
+        id: "SKIP",
+        label: "Skip",
+        items: [
+          { planks: ["2", "4", "?", "8"], answer: "6", options: ["6", "5", "7", "10"], prompt: "Count by twos. What is missing?", praise: "Two, four, six, eight!", summary: "2, 4, 6, 8" },
+          { planks: ["4", "6", "8", "?"], answer: "10", options: ["10", "9", "12", "7"], prompt: "Count by twos. What comes after 8?", praise: "Four, six, eight, ten!", summary: "4, 6, 8, 10" },
+          { planks: ["5", "10", "?", "20"], answer: "15", options: ["15", "12", "14", "25"], prompt: "Count by fives. What is missing?", praise: "Five, ten, fifteen, twenty!", summary: "5, 10, 15, 20" },
+          { planks: ["10", "20", "?", "40"], answer: "30", options: ["30", "25", "35", "50"], prompt: "Count by tens. What is missing?", praise: "Ten, twenty, thirty, forty!", summary: "10, 20, 30, 40" }
+        ]
+      },
+      {
+        id: "ADD",
+        label: "Add",
+        items: [
+          { planks: ["2", "+", "1", "=", "?"], answer: "3", options: ["3", "2", "4", "5"], prompt: "What is 2 plus 1?", praise: "Two plus one equals three!", summary: "2 + 1 = 3" },
+          { planks: ["3", "+", "2", "=", "?"], answer: "5", options: ["5", "4", "6", "7"], prompt: "What is 3 plus 2?", praise: "Three plus two equals five!", summary: "3 + 2 = 5" },
+          { planks: ["4", "+", "4", "=", "?"], answer: "8", options: ["8", "6", "7", "9"], prompt: "What is 4 plus 4?", praise: "Four plus four equals eight!", summary: "4 + 4 = 8" },
+          { planks: ["5", "+", "4", "=", "?"], answer: "9", options: ["9", "8", "10", "7"], prompt: "What is 5 plus 4?", praise: "Five plus four equals nine!", summary: "5 + 4 = 9" }
+        ]
+      },
+      {
+        id: "SUB",
+        label: "Sub",
+        items: [
+          { planks: ["5", "-", "2", "=", "?"], answer: "3", options: ["3", "2", "4", "7"], prompt: "What is 5 minus 2?", praise: "Five minus two equals three!", summary: "5 - 2 = 3" },
+          { planks: ["7", "-", "3", "=", "?"], answer: "4", options: ["4", "5", "3", "6"], prompt: "What is 7 minus 3?", praise: "Seven minus three equals four!", summary: "7 - 3 = 4" },
+          { planks: ["9", "-", "4", "=", "?"], answer: "5", options: ["5", "6", "4", "3"], prompt: "What is 9 minus 4?", praise: "Nine minus four equals five!", summary: "9 - 4 = 5" },
+          { planks: ["10", "-", "3", "=", "?"], answer: "7", options: ["7", "6", "8", "5"], prompt: "What is 10 minus 3?", praise: "Ten minus three equals seven!", summary: "10 - 3 = 7" }
+        ]
+      }
+    ];
+
+    let setIndex = 0;
+    let index = 0;
+    let stars = 0;
+    let hintTimer = null;
+    let locked = false;
+    let audioCtx = null;
+    let completedSets = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("gurukul_maths_done") || "[]");
+      completedSets = new Set(saved);
+    } catch (_) {}
+
+    const appRoot = document.getElementById("appRoot");
+    const roundBadge = document.getElementById("roundBadge");
+    const starBar = document.getElementById("starBar");
+    const setNav = document.getElementById("setNav");
+    const mascot = document.getElementById("mascot");
+    const bridgePlanks = document.getElementById("bridgePlanks");
+    const promptText = document.getElementById("promptText");
+    const hintText = document.getElementById("hintText");
+    const speakBtn = document.getElementById("speakBtn");
+    const stonesGrid = document.getElementById("stonesGrid");
+    const statusText = document.getElementById("statusText");
+    const nextSetBtn = document.getElementById("nextSetBtn");
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("gurukul_maths_done", JSON.stringify([...completedSets]));
+      } catch (_) {}
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderSetNav() {
+      setNav.innerHTML = "";
+      SETS.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "set-btn" + (i === setIndex ? " active" : "") + (completedSets.has(s.id) ? " done" : "");
+        btn.textContent = completedSets.has(s.id) ? `${s.label} ✓` : s.label;
+        btn.addEventListener("click", () => {
+          setIndex = i;
+          index = 0;
+          stars = 0;
+          renderRound();
+        });
+        setNav.appendChild(btn);
+      });
+    }
+
+    function renderStarBar() {
+      const pack = SETS[setIndex].items;
+      starBar.innerHTML = "";
+      for (let i = 0; i < pack.length; i++) {
+        const slot = document.createElement("div");
+        slot.className = "star-slot" + (i < stars ? " filled" : "");
+        slot.innerHTML = i < stars ? ICONS.StarFilled : ICONS.StarEmpty;
+        starBar.appendChild(slot);
+      }
+    }
+
+    function spawnConfetti(originEl) {
+      const appRect = appRoot.getBoundingClientRect();
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left - appRect.left + rect.width / 2;
+      const cy = rect.top - appRect.top + rect.height / 2;
+      const colors = ["#f2b705", "#2e7d5b", "#e05a47", "#3b82f6", "#e89b3c"];
+
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 45 + Math.random() * 45;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        appRoot.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    function playTone(type) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "good") {
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.23);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.19);
+        }
+      } catch (_) {}
+    }
+
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.9;
+      utter.pitch = 1.05;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => /en/i.test(v.lang));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function scheduleGentleHint() {
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => {
+        const current = SETS[setIndex].items[index];
+        if (!current || locked) return;
+        const targetBtn = [...stonesGrid.children].find(el => el.dataset.val === current.answer);
+        if (targetBtn) targetBtn.classList.add("glow");
+        statusText.textContent = "Hint: tap the glowing stone";
+      }, 5000);
+    }
+
+    function renderRound() {
+      const currentSet = SETS[setIndex];
+      const pack = currentSet.items;
+
+      locked = false;
+      clearTimeout(hintTimer);
+      mascot.classList.remove("crossed");
+      stonesGrid.innerHTML = "";
+      bridgePlanks.innerHTML = "";
+      statusText.textContent = "";
+      nextSetBtn.style.display = "none";
+      renderSetNav();
+      renderStarBar();
+
+      if (index >= pack.length) {
+        completedSets.add(currentSet.id);
+        saveProgress();
+        renderSetNav();
+
+        mascot.classList.add("crossed");
+        roundBadge.textContent = `${currentSet.label} • Bridge Complete`;
+        promptText.textContent = `Great job! ${currentSet.label} bridge complete`;
+        hintText.textContent = setIndex < SETS.length - 1
+          ? "Tap Next Set to build the next bridge"
+          : "You completed all 4 Maths bridges!";
+        speakBtn.style.display = "none";
+
+        if (setIndex < SETS.length - 1) {
+          nextSetBtn.style.display = "inline-block";
+        }
+
+        const board = document.createElement("div");
+        board.className = "summary-board";
+        pack.forEach((item, i) => {
+          const card = document.createElement("div");
+          card.className = "summary-card";
+          card.style.animationDelay = `${i * 0.08}s`;
+          card.textContent = item.summary;
+          board.appendChild(card);
+        });
+        stonesGrid.appendChild(board);
+
+        speakEnglish(`Great job! You completed the ${currentSet.label} bridge.`);
+        return;
+      }
+
+      const item = pack[index];
+      speakBtn.style.display = "inline-block";
+      roundBadge.textContent = `${currentSet.label} • Round ${index + 1} / ${pack.length}`;
+      promptText.textContent = item.prompt;
+      hintText.textContent = "Tap the right number stone to help Dino cross";
+
+      item.planks.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "plank" + (p === "?" ? " gap" : "");
+        div.textContent = p;
+        if (p === "?") div.id = "gapPlank";
+        bridgePlanks.appendChild(div);
+      });
+
+      shuffle(item.options).forEach(val => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stone";
+        btn.dataset.val = val;
+        btn.textContent = val;
+
+        btn.addEventListener("click", () => {
+          if (locked) return;
+          if (val === item.answer) {
+            locked = true;
+            clearTimeout(hintTimer);
+            stars += 1;
+            renderStarBar();
+
+            btn.classList.remove("glow");
+            btn.classList.add("correct");
+
+            const gap = document.getElementById("gapPlank");
+            if (gap) {
+              gap.classList.remove("gap");
+              gap.classList.add("filled");
+              gap.textContent = item.answer;
+            }
+
+            mascot.classList.add("crossed");
+            spawnConfetti(btn);
+            playTone("good");
+            statusText.textContent = `Well done! ${item.praise}`;
+            speakEnglish(`Well done! ${item.praise}`);
+
+            setTimeout(() => {
+              index += 1;
+              renderRound();
+            }, 1450);
+          } else {
+            btn.classList.remove("wobble");
+            void btn.offsetWidth;
+            btn.classList.add("wobble");
+            playTone("soft");
+            statusText.textContent = `That is ${val}. Try again!`;
+            speakEnglish(`That is ${val}. Try again.`);
+          }
+        });
+
+        stonesGrid.appendChild(btn);
+      });
+
+      speakEnglish(item.prompt);
+      scheduleGentleHint();
+    }
+
+    speakBtn.addEventListener("click", () => {
+      const pack = SETS[setIndex].items;
+      if (index < pack.length) {
+        speakEnglish(pack[index].prompt);
+      }
+    });
+
+    nextSetBtn.addEventListener("click", () => {
+      if (setIndex < SETS.length - 1) {
+        setIndex += 1;
+        index = 0;
+        stars = 0;
+        renderRound();
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      index = 0;
+      stars = 0;
+      renderRound();
+    });
+
+    renderRound();
+  </script>
+</body>
+</html>
